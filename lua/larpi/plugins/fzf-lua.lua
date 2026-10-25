@@ -26,7 +26,8 @@ return {
             function()
                 FzfLua.complete_path()
             end,
-            mode = { 'n', 'x', 'i' },
+
+            mode = 'i',
             desc = '[FzfLua] Path Completion',
         },
         {
