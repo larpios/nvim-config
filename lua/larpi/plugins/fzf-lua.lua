@@ -151,6 +151,14 @@ return {
             desc = '[FzfLua] VCS Files (Git/Jujutsu)',
         },
         {
+            '<Leader>fw',
+            function()
+                require('fzf-lua').files({ query = vim.fn.expand('<cword>') })
+            end,
+            mode = { 'n', 'x' },
+            desc = '[FzfLua] Find Word',
+        },
+        {
             '<Leader>fh',
             function()
                 require('fzf-lua').helptags()
