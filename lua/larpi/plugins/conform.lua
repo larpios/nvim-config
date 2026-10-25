@@ -23,6 +23,7 @@ return {
             kdl = { 'kdlfmt' },
             go = { 'gofmt' },
             toml = { 'taplo' },
+            nu = { 'nufmt' },
         },
         default_format_opts = {
             lsp_format = 'fallback',
