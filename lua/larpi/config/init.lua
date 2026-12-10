@@ -1,4 +1,5 @@
 require('larpi.config.opts')
+require('larpi.config.usercmds')
 require('larpi.config.keymaps')
 
 vim.schedule(function()

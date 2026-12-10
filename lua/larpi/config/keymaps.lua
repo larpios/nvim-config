@@ -71,13 +71,14 @@ vim.keymap.set('n', '<Leader>bo', function()
             vim.notify('Failed to load oil', vim.log.levels.WARN)
             return
         end
-        path = oil.get_current_dir()
-        if path == nil then
+        local oil_dir = oil.get_current_dir()
+        if oil_dir == nil then
             vim.notify('Failed to get current directory', vim.log.levels.ERROR)
             return
         end
+        path = oil_dir
     end
-    vim.api.nvim_set_current_dir(path)
+    vim.cmd.bcd(path)
     vim.notify('Changed directory to ' .. path)
 end, { desc = '[Custom] Change Directory to Current Buffer' })
 vim.keymap.set({ 'n', 'x' }, 'j', function()
@@ -170,3 +171,5 @@ vim.keymap.set('n', '<Leader>Co', function()
     local config_dir = os.getenv('XDG_CONFIG_HOME') or vim.fn.getenv('HOME') .. '/.config'
     vim.cmd.edit(config_dir)
 end, { desc = '[Custom] Change Directory to XDG_CONFIG_HOME' })
+
+vim.keymap.set('x', 'R', '<Cmd>Reverse<CR>', { desc = '[Custom] Reverse Selected Lines' })
