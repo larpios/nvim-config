@@ -22,6 +22,7 @@ return {
                 preset = 'default',
                 ['<C-q>'] = { 'show_documentation', 'hide_documentation' },
                 ['<C-e>'] = { 'show', 'hide' },
+                ['<A-y>'] = require('minuet').make_blink_map(),
             },
             completion = {
                 keyword = { range = 'full' },
@@ -70,10 +71,13 @@ return {
                     auto_show = true,
                     auto_show_delay_ms = 500,
                 },
+                trigger = {
+                    prefetch_on_insert = false,
+                },
             },
             sources = {
                 -- rm ripgrep
-                default = { 'lsp', 'path', 'snippets', 'buffer', 'emoji', 'lazydev' },
+                default = { 'lsp', 'path', 'snippets', 'buffer', 'emoji', 'lazydev', 'minuet' },
                 per_filetype = {
                     org = { 'orgmode' },
                 },
@@ -122,6 +126,15 @@ return {
                         name = 'Orgmode',
                         module = 'orgmode.org.autocompletion.blink',
                         fallbacks = { 'buffer' },
+                    },
+                    minuet = {
+                        name = 'minuet',
+                        module = 'minuet.blink',
+                        async = true,
+                        -- Should match minuet.config.request_timeout * 1000,
+                        -- since minuet.config.request_timeout is in seconds
+                        timeout_ms = 3000,
+                        score_offset = 50, -- Gives minuet higher priority among suggestions
                     },
                 },
             },

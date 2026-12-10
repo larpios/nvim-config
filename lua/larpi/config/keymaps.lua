@@ -78,7 +78,7 @@ vim.keymap.set('n', '<Leader>bo', function()
         end
         path = oil_dir
     end
-    vim.cmd.bcd(path)
+    vim.cmd.lcd(path)
     vim.notify('Changed directory to ' .. path)
 end, { desc = '[Custom] Change Directory to Current Buffer' })
 vim.keymap.set({ 'n', 'x' }, 'j', function()
