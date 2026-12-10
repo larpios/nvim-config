@@ -17,6 +17,8 @@ end
 vim.go.smarttab = true
 vim.o.smartindent = true
 
+vim.o.follow = true
+
 vim.o.timeout = true
 vim.o.timeoutlen = 300
 
