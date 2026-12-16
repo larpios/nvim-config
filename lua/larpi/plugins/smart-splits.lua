@@ -1,9 +1,24 @@
 return {
     'mrjones2014/smart-splits.nvim',
-    version = '>=1.0.0',
-    lazy = false,
-    opts = {},
-    build = './kitty/install-kittens.bash',
+    dependencies = {
+        {
+            'smart-splits-nvim/backend-wezterm',
+            opts = {
+                -- name/path of the wezterm binary; used only by :checkhealth's diagnostic version probe,
+                -- never on any hot path (see "How it works")
+                cli_path = 'wezterm',
+            },
+        },
+        {
+            'adriankarlen/smart-splits-backend-herdr',
+            main = 'smart-splits-backend-herdr',
+            opts = {},
+        },
+    },
+    opts = {
+        mux = { backend = { 'smart-splits-backend-herdr', 'smart-splits-backend-wezterm' } },
+    },
+
     keys = {
         {
             '<A-h>',
