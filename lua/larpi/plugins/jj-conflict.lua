@@ -1,9 +1,18 @@
 return {
     'larpios/jj-conflict.nvim',
-    branch = 'dev',
     event = { 'BufReadPre', 'BufNewFile' },
     dependencies = {
         'folke/snacks.nvim',
+        {
+            'nvim-lualine/lualine.nvim',
+            optional = true,
+            config = function()
+                local lualine = require('lualine')
+                local curr = lualine.get_config()
+                table.insert(curr.sections.lualine_z, 1, require('jj-conflict.statusline').get_status)
+                lualine.setup(curr)
+            end,
+        },
     },
     cmd = {
         'JjConflictList',
