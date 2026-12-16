@@ -1,6 +1,5 @@
 return {
     'nickjvandyke/opencode.nvim',
-    version = '*', -- Latest stable release
     dependencies = {
         {
             -- `snacks.nvim` integration is recommended, but optional
@@ -25,13 +24,23 @@ return {
                 },
             },
         },
+        {
+            'nvim-lualine/lualine.nvim',
+            optional = true,
+            config = function()
+                local lualine = require('lualine')
+                local curr = lualine.get_config()
+                table.insert(curr.sections.lualine_z, 1, require('opencode').statusline)
+                lualine.setup(curr)
+            end,
+        },
     },
     keys = {
         -- Recommended/example keymaps
         {
             '<Leader>aoa',
             function()
-                require('opencode').ask('@this: ', { submit = true })
+                require('opencode').ask('@this: ')
             end,
             mode = { 'n', 'x' },
             desc = '[Opencode] Ask opencode…',
@@ -45,17 +54,9 @@ return {
             desc = '[Opencode] Execute opencode action…',
         },
         {
-            '<Leader>aot',
-            function()
-                require('opencode').toggle()
-            end,
-            mode = { 'n', 'x' },
-            desc = '[Opencode] Toggle opencode',
-        },
-        {
             'go',
             function()
-                return require('opencode').operator('@this ')
+                return require('opencode').operator('@this')
             end,
             mode = { 'n', 'x' },
             expr = true,
@@ -70,25 +71,16 @@ return {
             expr = true,
             desc = '[Opencode] Add line to opencode',
         },
-        {
-            '<S-C-u>',
-            function()
-                require('opencode').command('session.half.page.up')
-            end,
-            mode = 'n',
-            desc = '[Opencdode] Scroll opencode up',
-        },
-        {
-            '<S-C-d>',
-            function()
-                require('opencode').command('session.half.page.down')
-            end,
-            mode = 'n',
-            desc = '[Opencode] Scroll opencode down',
-        },
     },
     init = function()
-        vim.g.opencode_opts = {}
-        vim.o.autoread = true -- Required for `opts.events.reload`
+        vim.g.opencode_opts = {
+            events = {
+                permissions = {
+                    edits = {
+                        enabled = false,
+                    },
+                },
+            },
+        }
     end,
 }
